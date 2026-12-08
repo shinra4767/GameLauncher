@@ -1,7 +1,7 @@
-﻿/*
- * GameLauncher â€“ Vencord userplugin
+/*
+ * GameLauncher – Vencord userplugin
  * Adds a "Games" entry to the DM list (right below "Friends"). It opens a Games page
- * in Discord's normal content area â€“ where the Friends page lives â€“ listing all
+ * in Discord's normal content area – where the Friends page lives – listing all
  * installed games, which you can start with one click.
  */
 
@@ -39,7 +39,7 @@ const settings = definePluginSettings({
     },
     trackPlaytime: {
         type: OptionType.BOOLEAN,
-        description: "Track how long you play each game (checks once a minute which of your games are running â€“ only while Discord is open)",
+        description: "Track how long you play each game (checks once a minute which of your games are running – only while Discord is open)",
         default: true
     },
     lastPlayed: {
@@ -152,7 +152,7 @@ async function trackTick() {
         return;
     }
 
-    // after sleep/hibernation the gap is huge â€“ never count more than two intervals
+    // after sleep/hibernation the gap is huge – never count more than two intervals
     const elapsed = lastTick ? Math.min(now - lastTick, 2 * TRACK_INTERVAL) / 1000 : 0;
     lastTick = now;
 
@@ -239,7 +239,7 @@ const CSS = `
     color:var(--gl-text); font-family:var(--font-primary, inherit);
 }
 
-/* header â€“ same height and feel as the Friends header */
+/* header – same height and feel as the Friends header */
 .vc-gl-header { height:48px; flex-shrink:0; display:flex; align-items:center; gap:8px; padding:0 8px 0 16px;
     border-bottom:1px solid var(--gl-border); }
 .vc-gl-title { display:flex; align-items:center; gap:8px; font-weight:600; font-size:16px; color:var(--gl-strong); margin-right:4px; }
@@ -270,7 +270,7 @@ const CSS = `
 
 .vc-gl-section { color:var(--gl-muted); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.02em; margin:0 0 8px; }
 
-/* rows â€“ modelled on the Friends list */
+/* rows – modelled on the Friends list */
 .vc-gl-row { display:flex; align-items:center; gap:12px; height:62px; padding:0 10px; margin-right:10px; border-radius:8px;
     border-top:1px solid var(--gl-border); cursor:pointer; }
 .vc-gl-row:hover { background:var(--gl-hover); border-top-color:transparent; }
@@ -434,9 +434,9 @@ function GameRow({ game, onLaunch, scaleMax }: { game: Game; onLaunch(g: Game): 
     const playedText = p?.total ? `${formatDuration(p.total)} played` : null;
 
     let sub: ReactNode;
-    if (since) sub = <><span className="vc-gl-playing">Playing now</span> Â· {formatDuration((Date.now() - since) / 1000)}{playedText && ` Â· ${playedText}`}</>;
+    if (since) sub = <><span className="vc-gl-playing">Playing now</span> · {formatDuration((Date.now() - since) / 1000)}{playedText && ` · ${playedText}`}</>;
     else if (game.source === "Folder" && !playedText && !lastText) sub = game.path;
-    else sub = [game.source === "Folder" ? null : game.source, playedText, lastText].filter(Boolean).join(" Â· ");
+    else sub = [game.source === "Folder" ? null : game.source, playedText, lastText].filter(Boolean).join(" · ");
 
     return (
         <div className="vc-gl-row" onClick={() => onLaunch(game)}>
@@ -552,10 +552,10 @@ function GamesPage() {
     if (nothingToScan) content = (
         <div className="vc-gl-empty">
             <ControllerIcon width={48} height={48} />
-            Auto-detection is off and no game folders are set.<br />Turn it on under Settings â†’ Vencord â†’ Plugins â†’ GameLauncher.
+            Auto-detection is off and no game folders are set.<br />Turn it on under Settings → Vencord → Plugins → GameLauncher.
         </div>
     );
-    else if (!games) content = <div className="vc-gl-empty"><ControllerIcon width={48} height={48} />Looking for your gamesâ€¦</div>;
+    else if (!games) content = <div className="vc-gl-empty"><ControllerIcon width={48} height={48} />Looking for your games…</div>;
     else if (!filtered.length) content = (
         <div className="vc-gl-empty">
             <ControllerIcon width={48} height={48} />
@@ -571,19 +571,19 @@ function GamesPage() {
                 </div>
                 <div className="vc-gl-stat">
                     <div className="vc-gl-stat-label">Most played this week</div>
-                    <div className="vc-gl-stat-value">{stats.top?.name ?? "â€“"}</div>
+                    <div className="vc-gl-stat-value">{stats.top?.name ?? "–"}</div>
                     <div className="vc-gl-stat-hint">{formatDuration(stats.topWeek)}</div>
                 </div>
                 <div className="vc-gl-stat">
                     <div className="vc-gl-stat-label">Playing now</div>
-                    <div className="vc-gl-stat-value">{playingNow.length ? playingNow.map(g => g.name).join(", ") : "â€“"}</div>
+                    <div className="vc-gl-stat-value">{playingNow.length ? playingNow.map(g => g.name).join(", ") : "–"}</div>
                 </div>
             </div>
         )}
         <div className="vc-gl-section-row">
-            <div className="vc-gl-section">{tab === "All" ? "All games" : tab} â€” {filtered.length}</div>
+            <div className="vc-gl-section">{tab === "All" ? "All games" : tab} — {filtered.length}</div>
             <div className="vc-gl-sort">
-                {([["recent", "Recent"], ["played", "Most played"], ["name", "Aâ€“Z"]] as const).map(([k, label]) => (
+                {([["recent", "Recent"], ["played", "Most played"], ["name", "A–Z"]] as const).map(([k, label]) => (
                     <button key={k} className={sort === k ? "active" : ""} onClick={() => setSort(k)}>{label}</button>
                 ))}
             </div>
@@ -600,7 +600,7 @@ function GamesPage() {
                     <button key={t} className={"vc-gl-tab" + (t === tab ? " active" : "")} onClick={() => setTab(t)}>{t}</button>
                 ))}
                 <div className="vc-gl-spacer" />
-                <Tooltip text={loading ? "Scanningâ€¦" : "Rescan"}>
+                <Tooltip text={loading ? "Scanning…" : "Rescan"}>
                     {(p: any) => (
                         <button {...p} className={"vc-gl-icon-btn" + (loading ? " spinning" : "")} onClick={rescan} disabled={loading || nothingToScan}>
                             <Icon d={REFRESH} />

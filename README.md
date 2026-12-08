@@ -1,4 +1,4 @@
-﻿# GameLauncher
+# GameLauncher
 
 A [Vencord](https://github.com/Vendicated/Vencord) userplugin that adds a **Games** page to Discord, right below **Friends** in the DM list. It lists your installed games and starts them with one click, and tracks how long you play each one.
 
@@ -12,12 +12,12 @@ A [Vencord](https://github.com/Vendicated/Vencord) userplugin that adds a **Game
   - everything else directly
 - **Rescans in the background.** New installs show up on their own.
 - **Search.** Press Enter to start the first match.
-- **Tabs** for each launcher: All / Steam / Epic Games / Riot Games / â€¦
+- **Tabs** for each launcher: All / Steam / Epic Games / Riot Games / …
 - **Playtime tracking:**
   - **"Playing now"** for running games, including games you started outside Discord.
   - **Per game:** total playtime and a small 7-day bar chart.
   - **Weekly summary:** time played this week, the most-played game, and what's running now.
-  - **Sorting:** recent, most played, or Aâ€“Z.
+  - **Sorting:** recent, most played, or A–Z.
   - **Anti-cheat games** like VALORANT are detected even though the anti-cheat hides their process path.
 
 Playtime is only counted while Discord is open. It's checked once a minute (about 0.2 s per check) and stored locally in Vencord's data store.
@@ -51,7 +51,7 @@ You need [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) (LTS).
 
    Keep the `C:\Vencord` folder: Discord loads Vencord from its `dist` folder.
 
-4. **Fully quit Discord** (tray icon â†’ Quit Discord) and start it again. Then enable **GameLauncher** under *Settings â†’ Vencord â†’ Plugins*.
+4. **Fully quit Discord** (tray icon → Quit Discord) and start it again. Then enable **GameLauncher** under *Settings → Vencord → Plugins*.
 
 ### Updating
 
@@ -69,7 +69,7 @@ Then fully restart Discord.
 | Setting | Default | |
 |---|---|---|
 | Auto-detect | on | Find games from Steam, Epic, Riot, GOG and Ubisoft |
-| Extra folders | â€“ | One per line. Every sub-folder counts as one game, and shortcuts (`.lnk`/`.url`/`.exe`) directly inside are listed too |
+| Extra folders | – | One per line. Every sub-folder counts as one game, and shortcuts (`.lnk`/`.url`/`.exe`) directly inside are listed too |
 | Go back to Friends after starting a game | off | |
 | Track playtime | on | |
 
