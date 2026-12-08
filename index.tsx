@@ -1,4 +1,6 @@
 /*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * GameLauncher – Vencord userplugin
  * Adds a "Games" entry to the DM list (right below "Friends"). It opens a Games page
  * in Discord's normal content area – where the Friends page lives – listing all

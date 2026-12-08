@@ -1,4 +1,6 @@
 /*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * GameLauncher – Vencord userplugin (main-process part)
  * Finds installed games (automatically via Steam / Epic / Riot / GOG / Ubisoft, plus
  * any extra folders you add) and launches them. Runs in Electron's main process,

@@ -84,3 +84,7 @@ Then fully restart Discord.
   - It puts a small gate in front of the Friends page that shows the Games page instead.
 
 A Discord update can break the patches. If that happens, the Games entry simply doesn't appear. Please open an issue.
+
+## License
+
+[GPL-3.0-or-later](LICENSE), the same license as Vencord.
